@@ -1,0 +1,87 @@
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  font-family: Arial, sans-serif;
+}
+
+/* React root must also take full height */
+#root {
+  width: 100%;
+  height: 100%;
+}
+
+/* ===== MAIN CONTAINER ===== */
+.container {
+  min-height: 100vh;        
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: background 0.5s ease;
+}
+
+/* ===== DAY & NIGHT BACKGROUNDS ===== */
+.container.day {
+  background: linear-gradient(to bottom, #87ceeb, #fffacd);
+}
+
+.container.night {
+  background: linear-gradient(to bottom, #0d1b2a, #1b263b);
+}
+
+/* ===== TOGGLE WRAPPER ===== */
+.toggle-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ===== FONT AWESOME ICON ===== */
+.toggle-icon {
+  font-size: 100px;
+  cursor: pointer;
+  color: #ffdd33;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+/* Moon color */
+.container.night .toggle-icon {
+  color: #f0f0f0;
+}
+
+/* Hover animation */
+.toggle-icon:hover {
+  transform: scale(1.2);
+}
+
+/* ===== STATUS TEXT ===== */
+.status {
+  margin-top: 20px;
+  font-size: 28px;
+  font-weight: bold;
+  color: #ffffff;
+}
+
+/* Day text color */
+.container.day .status {
+  color: #333;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 500px) {
+  .toggle-icon {
+    font-size: 70px;
+  }
+
+  .status {
+    font-size: 22px;
+  }
+}
